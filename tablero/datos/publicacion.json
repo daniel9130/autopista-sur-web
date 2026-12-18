@@ -1,0 +1,71 @@
+{
+  "edicion": "20261218_084910",
+  "modelos_ejecucion": "20261217_223100",
+  "tabla_ejecucion": "20261217_200835",
+  "base_informacion": "2026-12-17T12:00:00-05:00",
+  "generado_en": "2026-12-18T08:49:10.666341-05:00",
+  "segmentos": 586,
+  "filas_dia": 84384,
+  "ventanas_dia": 144,
+  "fuente": "modelacion_regional_validada",
+  "reentrenamiento": false,
+  "apto_alertas_operativas": false,
+  "archivos": {
+    "dia_monitoreo.csv": {
+      "filas": 84384,
+      "sha256": "8f4786ff5c7ea62914dbf533aa6a82009c7a367798fa45e25ba218ab7b777192"
+    },
+    "dia_info.csv": {
+      "filas": 1,
+      "sha256": "64f83e50d5cba3e05c90b06a58216e6a0734d2d186368ef9bce349a467fd3ce8"
+    },
+    "predicciones_ultima_ventana.csv": {
+      "filas": 586,
+      "sha256": "ab1a6035f1e63f28ba805229b39420053c039bfb5632ee771f35290f25cae7b6"
+    },
+    "perfil_tipico.csv": {
+      "filas": 1344,
+      "sha256": "03a4567747612c37f2f012f69e4fad8f7724392709c3a24f152cc5b6a068603e"
+    },
+    "ficha_tecnica.csv": {
+      "filas": 13,
+      "sha256": "b78497b00ff11590f4ee8e13a36751594ef6d311ca7001355b4a0f29ad759e5e"
+    },
+    "metricas_justas.csv": {
+      "filas": 12,
+      "sha256": "99f68d0420923f1aa0f402d9658a4daf1505ff3c7c0302d2561a6813a2a12f90"
+    },
+    "referencia_promedio30.csv": {
+      "filas": 3,
+      "sha256": "db0f2b19dc16835b556129809986b2540e7ffa1e0cada5375061f6ea160907b9"
+    },
+    "metricas_hora.csv": {
+      "filas": 288,
+      "sha256": "b6849de8e5a16f4b3a446972df0a823eaf289c93f1b36601051489aa44197b52"
+    },
+    "metricas_segmento.csv": {
+      "filas": 1746,
+      "sha256": "60262c3575e672e73dc99abcbaab0d6bcfbdc10f9f8e4d1ab089d4f6f82a8abb"
+    },
+    "importancia_variables.csv": {
+      "filas": 140,
+      "sha256": "e6f601d51b0745d7a670d2e8df4420982832b2f2010423b70edcc265dc19bdfd"
+    },
+    "serie_ejemplo.csv": {
+      "filas": 283,
+      "sha256": "8cdacafd7465522d89ac2e3209e1ccbb6b81d6e246bedd54d5efeef781a6b396"
+    },
+    "geometria_segmentos.csv": {
+      "filas": 34905,
+      "sha256": "b8e0193a1b222a34bac5bdde762d419de4b0b77ac55d1491cb9e6c8de3ba8fb5"
+    },
+    "red_shp.csv": {
+      "filas": 744,
+      "sha256": "43b546d5d889fcdb1176c9bf25441ca2e96720cb8cba4c71507bb9a0a07a3722"
+    },
+    "segmentos_atributos.csv": {
+      "filas": 586,
+      "sha256": "a4a227480800c7834b94c4d1129a39fa6855751a59d1ae873fda4d4505cb78af"
+    }
+  }
+}

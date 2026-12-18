@@ -1,10 +1,13 @@
-horizonte,variante,validacion_todas,validacion_trancon_ahora,validacion_hora_pico,prueba_todas,prueba_trancon_ahora,prueba_hora_pico,iter,promedio_validacion
-15 min,ref: persistencia,2.034,6.815,2.699,1.928,6.618,2.495,,3.849
-15 min,ref: historico,3.773,11.421,4.696,3.89,12.242,5.058,,6.63
-15 min,mae_peso,1.767,5.63,2.318,1.727,5.806,2.231,2629.0,3.238
-30 min,ref: persistencia,2.536,8.441,3.316,2.4,8.181,3.071,,4.764
-30 min,ref: historico,3.772,11.007,4.648,3.89,11.842,5.021,,6.476
-30 min,mae_peso,2.14,6.61,2.759,2.12,6.899,2.742,1878.0,3.836
-60 min,ref: persistencia,3.114,10.265,3.936,2.97,10.009,3.711,,5.771
-60 min,ref: historico,3.772,10.486,4.568,3.89,11.267,4.928,,6.276
-60 min,mae_peso,2.49,7.38,3.121,2.512,7.772,3.215,1469.0,4.33
+horizonte,variante,modelo_seleccionado,validacion_todas,validacion_trancon_ahora,validacion_hora_pico,prueba_todas,prueba_trancon_ahora,prueba_hora_pico
+15 min,mae_peso,temporal,1.778259,6.041786,2.307992,1.698427,5.359362,2.172624
+15 min,ref: persistencia,persistencia,2.100685,7.464668,2.745277,1.922190,6.344024,2.470215
+15 min,ref: historico,historico,3.495193,9.992290,4.460609,3.767266,11.012893,4.675993
+15 min,ref: media_30,media_30,1.976695,6.617183,2.502792,1.969885,6.155762,2.451622
+30 min,mae_peso,contexto,2.078948,6.786343,2.678746,2.069430,6.288599,2.607426
+30 min,ref: persistencia,persistencia,2.535220,8.954842,3.258337,2.416589,7.904170,3.044484
+30 min,ref: historico,historico,3.497494,9.703081,4.467079,3.768320,10.616528,4.688044
+30 min,ref: media_30,media_30,2.319433,7.642581,2.884154,2.366651,7.282524,2.886461
+60 min,mae_peso,contexto,2.421235,7.439321,3.057390,2.518130,7.281294,3.096080
+60 min,ref: persistencia,persistencia,3.041650,10.657390,3.781448,3.020152,9.746657,3.670054
+60 min,ref: historico,historico,3.493404,9.229732,4.467417,3.771176,10.074051,4.703919
+60 min,ref: media_30,media_30,2.811990,9.108716,3.384789,2.919210,8.824290,3.438434

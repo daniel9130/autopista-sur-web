@@ -1,2 +1,2 @@
-fecha,fecha_texto,dia_semana,hora_desde,hora_hasta
-2026-11-17,martes 17 de noviembre de 2026,1,5,11
+fecha,fecha_texto,dia_semana,hora_desde,hora_hasta,ventana_inicial,ventana_final,base_informacion,generado_en,edicion
+2026-12-17,17/12/2026,3,0,11,00:00,11:55,2026-12-17T12:00:00-05:00,2026-12-18T08:49:10.666341-05:00,20261218_084910

@@ -1,4 +1,4 @@
-"""Corre la línea MetroLab en orden (01 → 04) en modo "actualizar".
+"""Publica el último paquete validado de modelación regional (04).\nNo reentrena ni ejecuta la línea antigua 01–03.
 
 Se usa desde GitHub Actions (.github/workflows/actualizar_tablero.yml), pero también
 funciona en cualquier máquina con Java 17 y las librerías de requirements.txt:
@@ -13,7 +13,7 @@ import time
 import papermill as pm
 
 AQUI = os.path.dirname(os.path.abspath(__file__))
-CUADERNOS = ["01_PANEL_WAZE", "02_TABLA_MODELADO", "03_MODELO", "04_PUBLICAR_TABLERO"]
+CUADERNOS = ["04_PUBLICAR_TABLERO"]
 os.makedirs("salidas", exist_ok=True)
 
 for nombre in CUADERNOS:

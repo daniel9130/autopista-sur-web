@@ -50,6 +50,7 @@ img { max-width: 100%; }
 .gd-osm { position: absolute; right: 6px; bottom: 4px; font-size: 10px; color: var(--color-fg-muted); background: color-mix(in srgb, var(--color-panel) 80%, transparent); padding: 1px 5px; border-radius: 4px; pointer-events: none; }
 .gd-pie { padding: 18px max(16px, 3vw) 28px; max-width: 1500px; margin: 0 auto; color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); line-height: 1.5; }
 .gd-pie a { color: inherit; }
+.gd-head .gd-chip {color:#fff}.gd-head .gd-live{background:#f2c200;box-shadow:none}
 </style>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
 <script>
@@ -127,7 +128,7 @@ window.dash = (function () {
   };
 })();
 </script>
-</head>
+<style>.gd-head .gd-chip,.gd-head .gd-chip *{color:#fff!important}.gd-bigtime{font-size:clamp(1.2rem,2.6vw,2rem)!important;white-space:nowrap}</style></head>
 <body>
 <div id="dash-root">
 <style>
@@ -381,7 +382,7 @@ window.dash = (function () {
         <div class="gd-clock" id="gd-clock" aria-live="off">--:--<span class="gd-sec">:--</span></div>
         <div class="gd-clockmeta" id="gd-date">&nbsp;</div>
         <div class="gd-chips">
-          <span class="gd-chip"><span class="gd-live"></span>Piloto en operación</span>
+          <span class="gd-chip"><span class="gd-live"></span>Piloto experimental — edición guardada</span>
           <span class="gd-chip">Datos hasta <b id="gd-hasta" data-source="ficha_tecnica" data-field="valor" data-where="clave=hasta">—</b></span>
         </div>
       </div>
@@ -402,12 +403,12 @@ window.dash = (function () {
   <section class="gd-page gd-in" id="monitoreo" data-page="monitoreo">
     <div class="gd-hero">
       <div class="gd-hero-txt">
-        <h2 class="gd-h2">Pulso del corredor</h2>
-        <p class="gd-lead" id="gd-lead-dia"><b data-source="dia_info" data-field="fecha_texto" data-row="0">—</b>, <b data-source="resumen_dia" data-field="hora">—</b>: <b data-source="resumen_dia" data-field="cong_ahora">—</b> segmentos congestionados y la velocidad baja en <b data-source="resumen_dia" data-field="baja_ahora">—</b> frente a 15 minutos antes. A <span class="gd-hlbl">30</span> minutos el modelo prevé que la velocidad baje en <b data-source="resumen_dia" data-field="baja_30" data-hfield="baja">—</b> segmentos y que <b data-source="resumen_dia" data-field="cong_30" data-hfield="cong">—</b> estén congestionados.</p>
+        <h2 class="gd-h2">Pulso del corredor</h2><p class="gd-note" style="padding:12px;border-left:4px solid #f2c200" id="vigencia-modelacion">Edición de modelación guardada. La fecha del dato se muestra arriba; el reloj corresponde a la hora actual de Bogotá. Los pronósticos de 15, 30 y 60 min corresponden al cierre de cada ventana y no son alertas vigentes. Velocidades reconstruidas del panel; sin jam con captura se asigna la referencia de 40 km/h.</p>
+        <p class="gd-note">Resumen general del corredor. Los filtros de municipio, vía y calzada se aplican a los mapas y tablas correspondientes.</p><p class="gd-lead" id="gd-lead-dia"><b data-source="dia_info" data-field="fecha_texto" data-row="0">—</b>, <b data-source="resumen_dia" data-field="hora">—</b>: <b data-source="resumen_dia" data-field="cong_ahora">—</b> segmentos congestionados y la velocidad baja en <b data-source="resumen_dia" data-field="baja_ahora">—</b> frente a 15 minutos antes. A <span class="gd-hlbl">30</span> minutos el modelo prevé que la velocidad baje en <b data-source="resumen_dia" data-field="baja_30" data-hfield="baja">—</b> segmentos y que <b data-source="resumen_dia" data-field="cong_30" data-hfield="cong">—</b> estén congestionados.</p>
       </div>
       <div class="gd-timebox" id="reloj-dia">
         <div class="gd-time-top">
-          <span class="gd-time-k">Hora en el corredor</span>
+          <span class="gd-time-k">Ventana del día disponible</span>
           <span class="gd-bigtime" id="gd-bigtime">--:--</span>
         </div>
         <input type="range" id="sel-hora" min="0" max="0" value="0" step="1" aria-label="Hora del día">
@@ -448,7 +449,7 @@ window.dash = (function () {
       <div class="gd-cardhead">
         <div>
           <h3>Corredor ahora y en predicción</h3>
-          <p class="gd-note">Trazado oficial de los segmentos. Los puntos recorren el corredor a la velocidad de cada tramo: se amontonan donde hay trancón. Halo rojo que palpita: congestión. Parpadeo: la velocidad baja. Rueda o pellizco para acercar; arrastra para mover.</p>
+          <p class="gd-note">Trazado oficial de los segmentos. Animación ilustrativa según la velocidad estimada de los tramos; los puntos no son vehículos observados. Halo rojo que palpita: congestión. Parpadeo: la velocidad baja. Rueda o pellizco para acercar; arrastra para mover.</p>
         </div>
         <div class="gd-controls">
           <div class="gd-seg" id="seg-h" role="group" aria-label="Horizonte de predicción"></div>
@@ -518,13 +519,13 @@ window.dash = (function () {
 
     <div>
       <h2 class="gd-h2">Desempeño del piloto</h2>
-      <p class="gd-lead">Medido en septiembre y octubre, meses que el modelo nunca vio al entrenar.</p>
+      <p class="gd-lead">Prueba temporal completa: 19 de noviembre–16 de diciembre de 2026. Selección congelada antes de la prueba.</p>
     </div>
     <div class="gd-kpis" id="kpis">
       <div class="gd-card gd-kpi" id="kpi-mejora">
-        <div class="gd-kpi-label">Menos error en hora pico · 30 min</div>
+        <div class="gd-kpi-label">Cambio del error en franja diurna · 30 min</div>
         <div class="gd-kpi-val"><span data-source="mejoras" data-field="hora_pico" data-where="horizonte=30 min">—</span><small>%</small></div>
-        <div class="gd-kpi-foot">Frente al promedio de los últimos 30 min, en prueba (sep–oct)</div>
+        <div class="gd-kpi-foot">Frente al promedio de los últimos 30 min, en prueba (19 nov–16 dic)</div>
       </div>
       <div class="gd-card gd-kpi" id="kpi-general">
         <div class="gd-kpi-label">Error medio general · 30 min</div>
@@ -548,7 +549,7 @@ window.dash = (function () {
   <section class="gd-page gd-in" id="desempeno" data-page="desempeno" hidden>
     <div>
       <h2 class="gd-h2">¿Cuánto mejora el modelo?</h2>
-      <p class="gd-lead">En los meses de prueba (septiembre y octubre), que el modelo nunca vio, XGBoost reduce el error entre <b data-source="rango_mejora" data-field="minimo" data-row="0">—</b> % y <b data-source="rango_mejora" data-field="maximo" data-row="0">—</b> % frente a la mejor referencia simple, el promedio de los últimos 30 minutos, en los tres horizontes.</p>
+      <p class="gd-lead">Prueba del 19 de noviembre al 16 de diciembre de 2026. Compare XGBoost con las referencias en cada régimen. La mejora general no implica una mejora en todas las situaciones de congestión.</p>
     </div>
     <div class="gd-card" id="comparacion">
       <div class="gd-cardhead">
@@ -563,8 +564,8 @@ window.dash = (function () {
     <div class="gd-card" id="variantes">
       <div class="gd-cardhead">
         <div>
-          <h3>Todas las variantes evaluadas</h3>
-          <p class="gd-note">Error absoluto medio (km/h). La fila resaltada es la versión elegida: menor promedio de las tres medidas en validación (agosto).</p>
+          <h3>Modelo elegido y referencias</h3>
+          <p class="gd-note">Error absoluto medio (km/h). La fila resaltada es la versión elegida: selección por validación previa a la prueba; contexto requiere al menos 1 % de mejora frente a temporal.</p>
         </div>
       </div>
       <div class="gd-tablebox">
@@ -574,10 +575,10 @@ window.dash = (function () {
             <th data-field="variante" class="gd-l">Método</th>
             <th data-field="validacion_todas">Validación · todas</th>
             <th data-field="validacion_trancon_ahora">Validación · trancón</th>
-            <th data-field="validacion_hora_pico">Validación · pico</th>
+            <th data-field="validacion_hora_pico">Validación · diurna</th>
             <th data-field="prueba_todas">Prueba · todas</th>
             <th data-field="prueba_trancon_ahora">Prueba · trancón</th>
-            <th data-field="prueba_hora_pico">Prueba · pico</th>
+            <th data-field="prueba_hora_pico">Prueba · diurna</th>
           </tr></thead>
           <tbody></tbody>
         </table>
@@ -589,12 +590,12 @@ window.dash = (function () {
   <section class="gd-page gd-in" id="diagnostico" data-page="diagnostico" hidden>
     <div>
       <h2 class="gd-h2">¿Cuándo y dónde se equivoca?</h2>
-      <p class="gd-lead">Errores medidos en prueba (septiembre y octubre), en los momentos en que el segmento tenía trancón.</p>
+      <p class="gd-lead">Errores de la prueba completa (19 nov–16 dic), incluyendo todas las ventanas elegibles. No se limitan a episodios con jam.</p>
     </div>
     <div class="gd-card" id="por-hora">
       <div class="gd-cardhead">
         <div>
-          <h3>Error con trancón por hora del día</h3>
+          <h3>Error por hora del día</h3>
           <p class="gd-note">Error absoluto medio (km/h) de cada método según la hora en que se hace la predicción.</p>
         </div>
         <div class="gd-seg" id="seg-hora" role="group" aria-label="Horizonte"></div>
@@ -605,7 +606,7 @@ window.dash = (function () {
       <div class="gd-cardhead">
         <div>
           <h3>Un día real frente a lo predicho</h3>
-          <p class="gd-note">Segmento <b data-source="serie_ejemplo" data-field="FROM_TO" data-row="0">—</b> · <b data-source="serie_ejemplo" data-field="fecha" data-row="0">—</b>. Cada predicción se dibuja en la hora a la que se refiere.</p>
+          <p class="gd-note">Segmento <b data-source="serie_ejemplo" data-field="FROM_TO" data-row="0">—</b> · <b data-source="serie_ejemplo" data-field="fecha" data-row="0">—</b>. Eje: hora de emisión (Bogotá). Objetivo observado y predicción corresponden a una media de tres ventanas: [emisión + horizonte − 10 min, emisión + horizonte + 5 min).</p>
         </div>
         <div class="gd-seg" id="seg-dia" role="group" aria-label="Horizonte"></div>
       </div>
@@ -615,7 +616,7 @@ window.dash = (function () {
       <div class="gd-cardhead">
         <div>
           <h3>Segmentos con mayor error</h3>
-          <p class="gd-note">Los 12 segmentos con más error del modelo (con al menos 30 momentos de trancón en prueba). Error absoluto medio en km/h.</p>
+          <p class="gd-note">Los 12 segmentos con más error del modelo (con al menos 30 ventanas elegibles en prueba). Error absoluto medio en km/h.</p>
         </div>
         <div class="gd-seg" id="seg-segm" role="group" aria-label="Horizonte"></div>
       </div>
@@ -640,7 +641,7 @@ window.dash = (function () {
   <section class="gd-page gd-in" id="modelo" data-page="modelo" hidden>
     <div>
       <h2 class="gd-h2">Cómo decide el modelo</h2>
-      <p class="gd-lead">Un modelo XGBoost por horizonte, entrenado con marzo a julio, ajustado con agosto y evaluado con septiembre y octubre.</p>
+      <p class="gd-lead">Modelos XGBoost elegidos antes de la prueba: temporal a 15 min y contexto a 30 y 60 min. Entrenamiento anterior al 22 de octubre; validación del 22 de octubre al 18 de noviembre; prueba del 19 de noviembre al 16 de diciembre de 2026.</p>
     </div>
     <div class="gd-grid">
       <div class="gd-card" id="importancia">
@@ -668,12 +669,12 @@ window.dash = (function () {
       <dl class="gd-def">
         <div><dt>Objetivo</dt><dd>Velocidad media del segmento, promediada en 15 minutos alrededor del horizonte (15, 30 o 60 minutos después). Promediar quita el parpadeo de los reportes de Waze.</dd></div>
         <div><dt>Persistencia</dt><dd>Supone que la velocidad futura será igual a la de ahora.</dd></div>
-        <div><dt>Histórico</dt><dd>Velocidad típica del segmento ese día de la semana a esa hora, calculada con marzo a julio.</dd></div>
+        <div><dt>Histórico</dt><dd>Velocidad típica del segmento ese día de la semana a esa hora, calculada exclusivamente con el entrenamiento anterior al 22 de octubre de 2026.</dd></div>
         <div><dt>Promedio 30 min</dt><dd>Velocidad promedio del segmento en los últimos 30 minutos. Es la referencia más difícil de superar.</dd></div>
-        <div><dt>Error todas</dt><dd>Todas las ventanas de 5 minutos, ponderadas para representar la tabla completa.</dd></div>
+        <div><dt>Error todas</dt><dd>Todas las ventanas elegibles de la prueba completa, sin submuestreo.</dd></div>
         <div><dt>Error con trancón</dt><dd>Ventanas en las que el segmento tenía trancón en el momento de predecir.</dd></div>
-        <div><dt>Error hora pico</dt><dd>Días hábiles, de 5 a 9 a. m. y de 4 a 8 p. m.</dd></div>
-        <div><dt>Estado de la vía</dt><dd>Velocidad frente a la velocidad libre del segmento: fluido desde el 90 %, moderado del 70 % al 90 %, lento del 40 % al 70 % y congestionado por debajo del 40 %.</dd></div>
+        <div><dt>Error en franja diurna</dt><dd>Todas las fechas de prueba, de 5 a. m. a 9 p. m. (sin incluir las 9 p. m.).</dd></div>
+        <div><dt>Estado de la vía</dt><dd>Velocidad frente a la velocidad libre del segmento: fluido desde el 90 %, moderado del 75 % al 90 %, lento del 50 % al 75 % y congestionado por debajo del 50 %.</dd></div>
       </dl>
     </div>
   </section>
@@ -692,6 +693,7 @@ window.dash = (function () {
   const nf1 = new Intl.NumberFormat('es-CO', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
   const nf2 = new Intl.NumberFormat('es-CO', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
   const nf0 = new Intl.NumberFormat('es-CO', { maximumFractionDigits: 0 });
+  const fmtHora = (s) => { if (!s || !/^\d{2}:\d{2}$/.test(s)) return s || '—'; const h=Number(s.slice(0,2)); return `${h%12||12}:${s.slice(3)} ${h<12?'a. m.':'p. m.'}`; };
   const N = (v) => (v === '' || v == null ? NaN : Number(v));
   const ok = (id) => dash.data(id).status === 'ok';
   const rows = (id) => (ok(id) ? dash.data(id).data : []);
@@ -730,7 +732,7 @@ window.dash = (function () {
         const o = { FROM_TO: r.FROM_TO, hora: r.hora, calzada: s.sentido === 'Occidente - Oriente' ? 'Granada → Bogotá' : 'Bogotá → Granada',
           via: (atr.get(r.FROM_TO) || {}).NomVia2 || g.NomVia2 || g.NomVia || '', municipio: (atr.get(r.FROM_TO) || {}).city || g.NomMpio || '', km: Number(s.km), longitud_m: Math.round(largo(r.FROM_TO, atr.get(r.FROM_TO))), estado_ahora: est(a / lib), cambio_ahora: ca, tendencia_ahora: tend(ca) };
         for (const h of ['15', '30', '60']) {
-          const p = Number(r['p' + h]), re = r['r' + h] === '' ? NaN : Number(r['r' + h]);
+          const p = N(r['p' + h]), re = r['r' + h] === '' ? NaN : Number(r['r' + h]);
           const d = Math.round((p - a) * 10) / 10;
           o['cambio_' + h] = d; o['tendencia_' + h] = tend(d); o['estado_' + h] = est(p / lib); o['estado_real_' + h] = est(re / lib);
         }
@@ -801,7 +803,7 @@ window.dash = (function () {
   dash.calc('mejoras', {
     inputs: ['referencia_promedio30'],
     title: 'Mejora frente al promedio 30 min',
-    description: '(error del promedio de 30 min − error de XGBoost) ÷ error del promedio de 30 min, en %, en prueba (sep–oct).',
+    description: '(error del promedio de 30 min − error de XGBoost) ÷ error del promedio de 30 min, en %, en prueba (19 nov–16 dic).',
     fn: (referencia_promedio30) => referencia_promedio30.map((r) => ({
       horizonte: r.horizonte,
       todas: Math.round(1000 * (Number(r.promedio_30min_todas) - Number(r.xgboost_todas)) / Number(r.promedio_30min_todas)) / 10,
@@ -1047,8 +1049,8 @@ window.dash = (function () {
     const el = q('#gd-legend');
     if (S.capa === 'cambio') leyenda(el, 'Frente a ahora:', ITEMS_TEND);
     else if (S.capa === 'estado' || S.capa === 'real') leyenda(el, S.capa === 'real' ? 'Estado real:' : 'Estado previsto:', ITEMS_ESTADO);
-    else if (S.capa === 'err') leyenda(el, 'Error con trancón:', [[C.v1, '0 km/h'], [C.v2, '4'], [C.v3, '8'], [C.v4, '12 o más'], [C.none, 'sin trancones en prueba']]);
-    else leyenda(el, 'Frente al promedio 30 min:', [[C.v4, 'peor'], ['#c3c9cf', 'igual'], [C.v1, 'mejor'], [C.none, 'sin trancones en prueba']]);
+    else if (S.capa === 'err') leyenda(el, 'Error por segmento:', [[C.v1, '0 km/h'], [C.v2, '4'], [C.v3, '8'], [C.v4, '12 o más'], [C.none, 'sin evaluación en prueba']]);
+    else leyenda(el, 'Frente al promedio 30 min:', [[C.v4, 'peor'], ['#c3c9cf', 'igual'], [C.v1, 'mejor'], [C.none, 'sin evaluación en prueba']]);
   }
 
   /* ---------------- Mapas ---------------- */
@@ -1236,11 +1238,11 @@ window.dash = (function () {
     const sl = q('#sel-hora');
     if (!ix) return false;
     const hayRes = rows('resumen_dia').length > 0;
-    if (!S.hora || !ix.byHora.has(S.hora) || (!S.horaUser && hayRes && !S.picoListo)) { S.hora = horaInicial(ix); if (hayRes) S.picoListo = true; }
+    if (!S.hora || !ix.byHora.has(S.hora) || (!S.horaUser && hayRes && !S.picoListo)) { S.hora = ix.horas[ix.horas.length-1]; if (hayRes) S.picoListo = true; }
     sl.max = String(ix.horas.length - 1);
     sl.value = String(ix.horas.indexOf(S.hora));
-    q('#gd-bigtime').textContent = S.hora;
-    for (const el of qa('.gd-hora-txt')) el.textContent = S.hora;
+    q('#gd-bigtime').textContent = fmtHora(S.hora);
+    for (const el of qa('.gd-hora-txt')) el.textContent = fmtHora(S.hora);
     const tk = q('#gd-time-ticks');
     if (!tk.childElementCount || (!S.ticksOk && hayRes)) {
       tk.replaceChildren(); S.ticksOk = hayRes;
@@ -1528,9 +1530,9 @@ window.dash = (function () {
       b.dataset.where = 'hora=' + (S.hora || '');
     }
     setText('#gd-lead-dia [data-source="dia_info"]', (v) => String(v));
-    setText('#gd-lead-dia [data-source="resumen_dia"]', (v, el) => (el.dataset.field === 'hora' ? String(v) : nf0.format(N(v))));
-    q('#tag-ahora').textContent = `Ahora · ${S.hora || '—'}`;
-    q('#tag-pred').textContent = S.capa === 'real' ? `Lo que realmente pasó · ${S.hora ? sumaMin(S.hora, Number(S.h)) : '—'} (+${S.h} min)` : `Predicción · ${S.hora ? sumaMin(S.hora, Number(S.h)) : '—'} (+${S.h} min)`;
+    setText('#gd-lead-dia [data-source="resumen_dia"]', (v, el) => (el.dataset.field === 'hora' ? fmtHora(String(v)) : nf0.format(N(v))));
+    q('#tag-ahora').textContent = `Ventana · ${S.hora || '—'}–${S.hora ? sumaMin(S.hora,5) : '—'}`;
+    q('#tag-pred').textContent = S.capa === 'real' ? `Lo que realmente pasó · ${S.hora ? sumaMin(S.hora, Number(S.h)+5) : '—'} (+${S.h} min)` : `Predicción · ${S.hora ? sumaMin(S.hora, Number(S.h)+5) : '—'} (+${S.h} min)`;
     leyendas();
     drawGauges();
     if (!listo) { for (const id of ['#mapa-ahora', '#mapa-pred', '#strip']) fail(q(id), 'tendencia_dia'); drawTabla(); return; }
@@ -1538,7 +1540,7 @@ window.dash = (function () {
     drawMapas(vals);
     drawCinta(vals);
     drawTabla();
-    if (!reduce && !S.autoplayed && S.picoListo) { S.autoplayed = true; startPlay(); }
+    if (false && !reduce && !S.autoplayed && S.picoListo) { S.autoplayed = true; startPlay(); }
   }
   q('#sel-capa').addEventListener('change', (e) => { S.capa = e.target.value; drawMonitoreo(); });
   q('#sel-sentido').addEventListener('change', (e) => { S.sentido = e.target.value; drawMonitoreo(); });
@@ -1580,7 +1582,7 @@ window.dash = (function () {
   const metColor = (m) => (m === 'XGBoost' ? dash.colors[0] : muted);
   const metOp = { 'Persistencia': 0.4, 'Histórico': 0.65, 'Promedio 30 min': 0.95, 'XGBoost': 1 };
   function drawComp() {
-    seg(q('#seg-medida'), [['todas', 'Todas las ventanas'], ['trancon_ahora', 'Con trancón'], ['hora_pico', 'Hora pico']], 'medida', () => drawComp());
+    seg(q('#seg-medida'), [['todas', 'Todas las ventanas'], ['trancon_ahora', 'Con trancón'], ['hora_pico', 'Franja diurna']], 'medida', () => drawComp());
     const host = q('#chart-comp');
     if (fail(host, 'comparacion')) return;
     const data = rows('comparacion').filter((r) => r.medida === S.medida);
@@ -1623,7 +1625,7 @@ window.dash = (function () {
     const tip = tipBox(host);
     svg.select('.gb').selectAll('rect').on('mousemove', (ev, d) => tipShow(host, tip, ev, `${d.horizonte} · ${d.metodo}`, [['Error medio', nf2.format(d.mae) + ' km/h', metColor(d.metodo)]])).on('mouseleave', () => { tip.hidden = true; });
   }
-  const VAR_NOMBRE = { 'ref: persistencia': 'Persistencia', 'ref: historico': 'Histórico', 'mse_peso': 'XGBoost · error cuadrático, con pesos', 'mse_sin_peso': 'XGBoost · error cuadrático, sin pesos', 'mae_peso': 'XGBoost · error absoluto, con pesos (elegida)', 'mae_sin_peso': 'XGBoost · error absoluto, sin pesos' };
+  const VAR_NOMBRE = { 'ref: persistencia': 'Persistencia', 'ref: historico': 'Histórico', 'ref: media_30': 'Promedio 30 min', 'mse_peso': 'XGBoost · error cuadrático, con pesos', 'mse_sin_peso': 'XGBoost · error cuadrático, sin pesos', 'mae_peso': 'XGBoost elegido (temporal 15; contexto 30/60)', 'mae_sin_peso': 'XGBoost · error absoluto, sin pesos' };
   function drawVariantes() {
     const t = q('#tabla-variantes'), tb = q('tbody', t);
     if (!ok('metricas_justas')) { tb.replaceChildren(); return; }
@@ -1682,9 +1684,9 @@ window.dash = (function () {
     const host = q('#chart-dia');
     if (fail(host, 'serie_ejemplo')) return;
     const h = S.hDia;
-    const data = rows('serie_ejemplo').map((r) => ({ t: new Date(String(r.t).replace(' ', 'T')), real: N(r.vel_real), pred: N(r['pred_' + h]), p30: N(r['promedio30_' + h]), his: N(r['historico_' + h]) })).filter((d) => !isNaN(d.t));
+    const data = rows('serie_ejemplo').map((r) => ({ t: d3.utcParse('%Y-%m-%dT%H:%M:%S')(String(r.t).slice(0,19).replace(' ', 'T')), real: N(r['objetivo_' + h]), pred: N(r['pred_' + h]), p30: N(r['promedio30_' + h]), his: N(r['historico_' + h]) })).filter((d) => !isNaN(d.t));
     const W = Math.max(280, host.clientWidth), H = 320, m = { t: 14, r: 104, b: 30, l: 40 };
-    const x = d3.scaleTime(d3.extent(data, (d) => d.t), [m.l, W - m.r]);
+    const x = d3.scaleUtc(d3.extent(data, (d) => d.t), [m.l, W - m.r]);
     const y = d3.scaleLinear([0, (d3.max(data, (d) => Math.max(d.real || 0, d.pred || 0, d.p30 || 0, d.his || 0)) || 1) * 1.05], [H - m.b, m.t]).nice();
     let svg = d3.select(host).select('svg');
     if (svg.empty()) { svg = d3.select(host).append('svg').attr('width', '100%'); svg.append('g').attr('class', 'gy'); svg.append('g').attr('class', 'gx'); svg.append('g').attr('class', 'gl'); svg.append('g').attr('class', 'ge'); svg.append('line').attr('class', 'grule'); }
@@ -1692,10 +1694,10 @@ window.dash = (function () {
     host.style.minHeight = H + 'px';
     const gy = svg.select('.gy').attr('transform', `translate(${m.l},0)`).call(d3.axisLeft(y).ticks(5).tickSize(-(W - m.l - m.r)).tickFormat((d) => nf0.format(d)));
     cleanAxis(gy); gy.select('.domain').remove(); gy.selectAll('.tick line').style('stroke', 'var(--cds-chart-grid)');
-    const gx = svg.select('.gx').attr('transform', `translate(0,${H - m.b})`).call(d3.axisBottom(x).ticks(W < 500 ? 4 : 8).tickFormat(d3.timeFormat('%H:%M')));
+    const gx = svg.select('.gx').attr('transform', `translate(0,${H - m.b})`).call(d3.axisBottom(x).ticks(W < 500 ? 4 : 8).tickFormat(d3.utcFormat('%H:%M')));
     cleanAxis(gx);
     const S4 = [
-      { k: 'real', label: 'Real', color: 'var(--color-fg-muted)', w: 1.2, dash: null, op: 0.75 },
+      { k: 'real', label: 'Objetivo observado', color: 'var(--color-fg-muted)', w: 1.2, dash: null, op: 0.75 },
       { k: 'his', label: 'Histórico', color: muted, w: 1.5, dash: '2 4', op: 0.9 },
       { k: 'p30', label: 'Promedio 30 min', color: muted, w: 1.8, dash: '6 4', op: 0.9 },
       { k: 'pred', label: 'XGBoost', color: dash.colors[0], w: 2.4, dash: null, op: 1 },
@@ -1711,7 +1713,7 @@ window.dash = (function () {
       .style('fill', (d) => (d.k === 'pred' ? 'var(--color-fg)' : 'var(--color-fg-muted)')).style('font-size', 'var(--cds-font-size-caption)').style('font-weight', (d) => (d.k === 'pred' ? 600 : 400)).text((d) => d.label);
     const tip = tipBox(host), rule = svg.select('.grule').style('stroke', 'var(--cds-chart-reference)').attr('y1', m.t).attr('y2', H - m.b).style('opacity', 0);
     const bis = d3.bisector((d) => d.t).center;
-    const fT = d3.timeFormat('%H:%M');
+    const fT = d3.utcFormat('%H:%M');
     svg.on('mousemove', (ev) => {
       const [mx] = d3.pointer(ev); const d = data[bis(data, x.invert(mx))]; if (!d) return;
       rule.attr('x1', x(d.t)).attr('x2', x(d.t)).style('opacity', 1);
